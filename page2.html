@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำบอกรักอ้วน</title>
+</head>
+<body>
+    <style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffc5c5;
+        font-family: 'Itim', cursive;
+    }
+
+    /* การ์ด */
+    .card {
+        background: #ffffff;
+        border: 10px solid #8DBA8F;
+        border-radius: 30px;
+        padding: 30px;
+        width: 400px;
+        text-align: center;
+        z-index: 1;
+    }
+
+    /* GIF ตก (อยู่บนสุด) */
+    .falling {
+        position: fixed;
+        top: -100px;
+        pointer-events: none;
+        animation: fall linear;
+        z-index: 9999; /* ⭐ สูงสุด */
+    }
+
+    @keyframes fall {
+        from { top: -100px; }
+        to   { top: 100vh; }
+    }
+
+    .btn-Click {
+        background: #ff5f9e;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<script>
+    const imgSrc = "sd.gif";
+
+    function createFallingImage() {
+        const img = document.createElement("img");
+        img.src = imgSrc + "?t=" + Date.now();
+        img.className = "falling";
+
+        img.style.left = Math.random() * 100 + "vw";
+
+        const duration = Math.random() * 5 + 5;
+        img.style.animationDuration = duration + "s";
+
+        const size = Math.random() * 30 + 50;
+        img.style.width = size + "px";
+
+        document.body.appendChild(img);
+        setTimeout(() => img.remove(), duration * 1000);
+    }
+
+    setInterval(createFallingImage, 500);
+</script>
+
+<div class="card">
+    <div>จุ๊บก่อนนน😘</div>
+    <img src="ee.gif" width="200">
+    <br><br>
+    <button class="btn-Click" onclick="window.location.href='page3.html'">จิ้มตรงนี้
+</button>
+</div>
+
+</body>
+</html>
